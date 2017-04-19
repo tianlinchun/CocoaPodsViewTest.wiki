@@ -109,5 +109,5 @@ pod trunk push CLRollingCycleView.podspec
 
 pod trunk add-owner CLRollingCycleView chrislian@163.com
 参考链接:
-CocoaPods之详情--制作篇
-Publish Your Pods on CocoaPods with Trunk
+[ CocoaPods详解之----制作篇](http://blog.csdn.net/wzzvictory/article/details/20067595)
+[Publish Your Pods on CocoaPods with Trunk](http://www.tuicool.com/articles/jUN3aa)
