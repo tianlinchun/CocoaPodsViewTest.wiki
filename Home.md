@@ -1,12 +1,22 @@
 ### 创建CocoaPods的制作过程
 1. 创建仓库
 在GitHub上创建一个CocoaPodsViewTest的仓库，注意在创建时需要添加_lisense_类型。
+* Repository name 
+仓库名CocoaPodsViewTest，必填;
+* Description 
+仓库的描述信息，可选的;
+* 仓库的公开性 
+这里只能选Public，一个是因为Private是要money的，再一个Private别人看不到还共享个毛；
+* 是否创建一个默认的README文件
+ 一个完整地仓库，都需要README说明文档，建议选上。当然不嫌麻烦的话你也可以后面再手动创建一个；
+* 是否添加.gitignore文件
+ .gitignore文件里面记录了若干中文件类型，凡是该文件包含的文件类型，git都不会将其纳入到版本管理中。是否选择看个人需要；
+* license类型
+正规的仓库都应该有一个license文件，Pods依赖库对这个文件的要求更严，是必须要有的。因此最好在这里让github创建一个，也可以自己后续再创建。这里我使用license类型是MIT。
 2. 本地项目创建
 使用xcode创建一个CocoaPodsViewTest的项目
-3. 关联本地项目到GitHub仓库
+3. 关联本地项目到GitHub仓库（或者将GitHub仓库git clone ... 下来）
 * git init
-* echo "# CocoaPodsViewTest" >> README.md
-* git commit -am "first commit"
 * git remote add origin git@github.com:tianlinchun/CocoaPodsViewTest.git
 * git fetch
 * git merge origin/master master
@@ -16,31 +26,31 @@
 
 添加{project}.podspec文件
 
-pod spec create CLRollingCycleView
-//Specification created at CLRollingCycleView.podspec
-这样就生成了CLRollingCycleView.podspec文件,打开该文件添加内容,并删除不需要的:
+pod spec create CocoaPodsViewTest
+//Specification created at CocoaPodsViewTest.podspec
+这样就生成了CocoaPodsViewTest.podspec文件,打开该文件添加内容,并删除不需要的:
 
 Pod::Spec.new do |s|
 
-  s.name         = "CLRollingCycleView"
+  s.name         = "CocoaPodsViewTest"
   s.version      = "0.0.1"
-  s.summary      = "循环滚动播放图片"
+  s.summary      = "A short description of CocoaPodsViewTest."
 
   s.description  = <<-DESC
-       循环滚动播放图片,自动播放,手动播放
                    DESC
 
-  s.homepage     = "https://github.com/chrislian/CLRollingCycleView"
+  s.homepage     = "http://EXAMPLE/CocoaPodsViewTest"
   s.license      = "MIT"
-  s.author       = { "chrislian" => "chris0592@163.com" }
+  s.author       = { "tianlinchun" => "260628258@qq.com" }
   s.platform     = :ios,'6.0'
 
-  s.source       = { :git => "https://github.com/chrislian/CLRollingCycleView.git", :tag => "#{s.version}" }
-  s.source_files = "CLRollingCycleView/Classes/*.{h,m}"
-  s.framework    = "UIKit"
+  s.source       = { :git => "http://EXAMPLE/CocoaPodsViewTest.git", :tag => "#{s.version}" }
+  s.source_files  = "CocoaPodsViewTest/CocoaPodsViewTest/*}"//表示源文件的路径，注意这个路径是相对podspec文件而言的。
+  s.exclude_files = "CocoaPodsViewTest/Exclude"//表示源文件的路径，注意这个路径是相对podspec文件而言的。
+  s.framework    = "UIKit"//需要用到的frameworks，不需要加.frameworks后缀。
   s.requires_arc = true
 end
-s.source_files指向循环滚动的核心代码放在项目的CLRollingCycleView/Classes*.{h,m}
+s.source_files指向循环滚动的核心代码放在项目的CocoaPodsViewTest/CocoaPodsViewTest/*.{h,m}
 
 提交到github
 
